@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "UQGUXoAY",
+        "filename": "Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1003723
+      },
+      "writtenOn": "2013-04-29T20:58:19Z",
+      "side": 0,
+      "message": "so i guess this means things aren\u0027t transitive, or you wouldn\u0027t have bothered to fix this.",
+      "revId": "eef252881a9194777399d2dc4ece744b3407129c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
