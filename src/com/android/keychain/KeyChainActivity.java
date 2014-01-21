@@ -254,6 +254,7 @@ public class KeyChainActivity extends Activity {
                 // possibly new content after install returns
                 dialog.dismiss();
                 Credentials.getInstance().install(KeyChainActivity.this);
+		mState = State.INITIAL;
             }
         });
 
