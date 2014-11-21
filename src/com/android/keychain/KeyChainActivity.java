@@ -388,8 +388,9 @@ public class KeyChainActivity extends Activity {
         if (keyChainAliasResponse != null) {
             new ResponseSender(keyChainAliasResponse, alias).execute();
             return;
+        } else {
+            finish();
         }
-        finish();
     }
 
     private class ResponseSender extends AsyncTask<Void, Void, Void> {
