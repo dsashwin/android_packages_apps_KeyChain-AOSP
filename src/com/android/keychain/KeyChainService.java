@@ -174,6 +174,20 @@ public class KeyChainService extends IntentService {
             return (X509Certificate) cf.generateCertificate(new ByteArrayInputStream(bytes));
         }
 
+        @Override public boolean installKeys(int fromUid, String alias) {
+            checkCertInstallerOrSystemCaller();
+            if (fromUid == Process.myUid()) {
+                Log.w(TAG, "Trying to copy a system key over itself - ignoring");
+                return false;
+            }
+            if (!mKeyStore.duplicate(fromUid, alias, Process.myUid(), alias)) {
+                Log.e(TAG, "Failed to import user keys " + alias);
+                return false;
+            }
+            broadcastStorageChange();
+            return true;
+        }
+
         @Override public boolean reset() {
             // only Settings should be able to reset
             checkSystemCaller();
