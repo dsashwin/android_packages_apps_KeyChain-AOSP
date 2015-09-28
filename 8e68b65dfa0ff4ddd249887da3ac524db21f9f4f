@@ -16,6 +16,24 @@
       "revId": "8e68b65dfa0ff4ddd249887da3ac524db21f9f4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eececd75_c446901b",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2015-09-28T17:30:39Z",
+      "side": 1,
+      "message": "\u003e keystore.cpp duplicate function would need to be modified\n\nI\u0027ll check with the KeyStore maintainers. Depending on how much of a liability this is, it may be a good enough reason not to take this approach.\n\n\u003e May also want to define the expected behavior (overwrite?) if the same alias already exists in the KeyChain.\n\nThat\u0027s the current behaviour for installKeyPair but it\u0027s not documented as such, so not too terrible to change.\n\nI\u0027d like to add a mirror method, removeKeys, first, so that there\u0027s a way for a sufficiently powerful admin to delete and replace private keys instead of cluttering up UI with dozens of revoked certs.",
+      "parentUuid": "b8db3f05_50f92cb7",
+      "revId": "8e68b65dfa0ff4ddd249887da3ac524db21f9f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
