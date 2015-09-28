@@ -106,6 +106,24 @@
       "revId": "8e68b65dfa0ff4ddd249887da3ac524db21f9f4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ebd45ca_f6409efe",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2015-09-28T18:49:31Z",
+      "side": 1,
+      "message": "So the way to co-operatively duplicate a key at the moment is:\n\n - receiver creates grant\n - caller copies cert\n - receiver deletes grant\n\nIs that reasonable? My only worry is that it\u0027s 3 separate steps, not very easy to make atomic.",
+      "parentUuid": "2e2e2591_ed43bc31",
+      "revId": "8e68b65dfa0ff4ddd249887da3ac524db21f9f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
