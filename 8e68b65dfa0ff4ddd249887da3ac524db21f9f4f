@@ -124,6 +124,24 @@
       "revId": "8e68b65dfa0ff4ddd249887da3ac524db21f9f4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee86cdd4_63bc91f0",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1022895
+      },
+      "writtenOn": "2015-09-28T19:44:21Z",
+      "side": 1,
+      "message": "The sender needs to create the grant I believe, but yeah that\u0027s about it (though you can drop the delete grant step and just wait till it dies on reboot).\n\nIt does feel a bit janky but I don\u0027t want system_server to be able to unilaterally copy keys",
+      "parentUuid": "2ebd45ca_f6409efe",
+      "revId": "8e68b65dfa0ff4ddd249887da3ac524db21f9f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
