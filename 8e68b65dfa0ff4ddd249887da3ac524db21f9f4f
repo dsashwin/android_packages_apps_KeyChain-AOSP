@@ -88,6 +88,24 @@
       "revId": "8e68b65dfa0ff4ddd249887da3ac524db21f9f4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e2e2591_ed43bc31",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1022895
+      },
+      "writtenOn": "2015-09-28T18:41:06Z",
+      "side": 1,
+      "message": "grants are a little different than duplicate, duplicate actually copies the key into the destination, so they have full use and can themselves duplicate it further.\n\nGenerally only the owner application can use a key unless it explicitly decides to grant it to someone else so having callingUid \u003d destUid seems kind of odd in that case.",
+      "parentUuid": "0eb5e1d9_ddc81fe1",
+      "revId": "8e68b65dfa0ff4ddd249887da3ac524db21f9f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
