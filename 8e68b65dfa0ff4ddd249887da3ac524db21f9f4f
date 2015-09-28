@@ -34,6 +34,24 @@
       "revId": "8e68b65dfa0ff4ddd249887da3ac524db21f9f4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8db3f05_d062fc1d",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1019164
+      },
+      "writtenOn": "2015-09-28T18:11:32Z",
+      "side": 1,
+      "message": "Regarding modifying the access controls for keystore.cpp duplicate  -\n\nOne thought that comes to mind is to run the KeyChain app in its own SELinux domain, e.g. keychain_app, rather than as system_app. (KeyChain would still run as uid\u003d\u003d1000 so whatever depends on that doesn\u0027t break)\nkeychain_app could be given a new keystore SELinux permission to perform this kind of duplicate operation.\nThis could also help enforce least privilege upon the KeyChain app, as I suspect it doesn\u0027t need very many of the privileges currently given to system_app.",
+      "parentUuid": "eececd75_c446901b",
+      "revId": "8e68b65dfa0ff4ddd249887da3ac524db21f9f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
