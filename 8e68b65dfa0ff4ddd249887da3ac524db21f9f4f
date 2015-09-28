@@ -70,6 +70,24 @@
       "revId": "8e68b65dfa0ff4ddd249887da3ac524db21f9f4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eb5e1d9_ddc81fe1",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2015-09-28T18:36:49Z",
+      "side": 1,
+      "message": "Does seem like it would be good to separate KeyChain a bit. That\u0027s a separate issue though.\n\nTo call KeyStore.duplicate(): the caller needs to have grants from both itself and system plus it needs to be the owner of the source key (callingUid \u003d srcUid).\n\nIs there an argument against also allowing the caller to be the recipient (callingUid \u003d destUid)? My initial reading is that if you have a grant to a key you can already use that key to sign things, but not copy it elsewhere.",
+      "parentUuid": "ee616dea_37c6bb36",
+      "revId": "8e68b65dfa0ff4ddd249887da3ac524db21f9f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
