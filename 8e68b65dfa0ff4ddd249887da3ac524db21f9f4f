@@ -52,6 +52,24 @@
       "revId": "8e68b65dfa0ff4ddd249887da3ac524db21f9f4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee616dea_37c6bb36",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1022895
+      },
+      "writtenOn": "2015-09-28T18:15:11Z",
+      "side": 1,
+      "message": "This does add the risk of the system being able to use keys for an application, or another application using those keys. That\u0027s not a capability that should exist without the apps explicit approval (duplicate in keystore currently allows the caller app to grant the key to another app, but the system cannot grant one app\u0027s keys to another)",
+      "parentUuid": "b8db3f05_d062fc1d",
+      "revId": "8e68b65dfa0ff4ddd249887da3ac524db21f9f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
