@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8db3f05_50f92cb7",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1019164
+      },
+      "writtenOn": "2015-09-28T17:19:51Z",
+      "side": 1,
+      "message": "Thanks! This looks like a much simpler approach than my proposal and accomplishes the same result\n\nI haven\u0027t tested this, but:\n\nLooks like system/security/keystore/keystore.cpp duplicate function would need to be modified (around line 2258) to allow callingUid\u003d\u003dsystem permission to call it even when srcUid !\u003d destUid and srcUid !\u003d callingUid.\n\nand duplicate would have to be called twice? both for Credentials.USER_PRIVATE_KEY + alias and for Credentials.USER_CERTIFICATE + alias. \nProbably would first want to make sure they both exist in the app\u0027s key store before duplicating? \n\nMay also want to define the expected behavior (overwrite?) if the same alias already exists in the KeyChain.",
+      "revId": "8e68b65dfa0ff4ddd249887da3ac524db21f9f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
