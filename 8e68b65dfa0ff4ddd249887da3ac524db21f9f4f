@@ -160,6 +160,24 @@
       "revId": "8e68b65dfa0ff4ddd249887da3ac524db21f9f4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "957f26e6_0784164a",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2015-10-01T15:37:38Z",
+      "side": 1,
+      "message": "DevicePolicyManagerService is a system_server and KeyChainService is a system_app, so that seems covered.\n\nYou also shouldn\u0027t need a grant from yourself if callingUid \u003d\u003d srcUid so that end seems fine as well.\n\nI\u0027m trying it out now as that seems better than speculating :)",
+      "parentUuid": "82dfea22_1e344d0d",
+      "revId": "8e68b65dfa0ff4ddd249887da3ac524db21f9f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
