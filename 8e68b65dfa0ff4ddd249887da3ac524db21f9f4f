@@ -142,6 +142,24 @@
       "revId": "8e68b65dfa0ff4ddd249887da3ac524db21f9f4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82dfea22_1e344d0d",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1019164
+      },
+      "writtenOn": "2015-10-01T13:23:40Z",
+      "side": 1,
+      "message": "It looks like only system_app and system_server can make grants, which would prevent that from working, as in this case it\u0027d be the app that generated the key that would need to make the grant?\n\nMight it be possible to add a keystore flag that could be set at key generation time (through KeyGenParameterSpec?) indicating that the key is allowed to be duplicated over to KeyChain? Then keystore could allow duplicate when that flag is set on the key? (KeyChainService could still call duplicate as in this proposal, and duplicate would allow uid\u003d\u003dsystem to call it in the case where the key has the flag set?)",
+      "parentUuid": "ee86cdd4_63bc91f0",
+      "revId": "8e68b65dfa0ff4ddd249887da3ac524db21f9f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
