@@ -196,6 +196,24 @@
       "revId": "8e68b65dfa0ff4ddd249887da3ac524db21f9f4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70fba586_4f51f144",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2015-10-08T16:01:24Z",
+      "side": 1,
+      "message": "OK, my update is:\n\nGrants aren\u0027t a problem because it\u0027s only the receiver that needs to create one (the sender implicitly has a grant on their own certs).\n\nThe approach here still seems to be impossible for two reasons:\n\n1) Normal apps don\u0027t have P_DUPLICATE permission (only system does).\n2) is_granted_to(*,system) will return false for * !~/vpn|wifi|system/\n\nI\u0027m hoping to follow up on options for keystore handling this with the Android security team. Otherwise we\u0027ll have to reluctantly fall back to the earlier proposal from Michael",
+      "parentUuid": "056ea97a_c9a411e6",
+      "revId": "8e68b65dfa0ff4ddd249887da3ac524db21f9f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
