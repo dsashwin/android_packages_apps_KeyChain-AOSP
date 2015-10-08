@@ -178,6 +178,24 @@
       "revId": "8e68b65dfa0ff4ddd249887da3ac524db21f9f4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "056ea97a_c9a411e6",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1019164
+      },
+      "writtenOn": "2015-10-08T15:59:01Z",
+      "side": 1,
+      "message": "Checking in on how this is going - Wouldn\u0027t it be the app that generated the key that would have to make the grant, not DevicePolicyManagerService or KeyChainService?\nThat\u0027s why (since I don\u0027t think apps can make grants?) I was thinking a new flag set at key generation time indicating that the key is allowed to be moved to the KeyChain might be a possible approach. I could give that a try, I just don\u0027t want to duplicate or trip over anything you have in progress.",
+      "parentUuid": "957f26e6_0784164a",
+      "revId": "8e68b65dfa0ff4ddd249887da3ac524db21f9f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
