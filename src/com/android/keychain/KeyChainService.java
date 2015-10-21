@@ -31,6 +31,9 @@ import android.os.IBinder;
 import android.os.Process;
 import android.os.UserHandle;
 import android.os.UserManager;
+import android.security.keymaster.ExportResult;
+import android.security.keymaster.KeymasterDefs;
+import android.security.keystore.KeyProperties;
 import android.security.Credentials;
 import android.security.IKeyChainService;
 import android.security.KeyChain;
@@ -49,6 +52,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 
 import com.android.org.conscrypt.TrustedCertificateStore;
+import com.android.org.conscrypt.NativeConstants;
 
 public class KeyChainService extends IntentService {
 
@@ -163,6 +167,61 @@ public class KeyChainService extends IntentService {
                 if (!mKeyStore.delete(Credentials.USER_PRIVATE_KEY + alias)) {
                     Log.e(TAG, "Failed to delete private key after certificate importing failed");
                 }
+                return false;
+            }
+            broadcastStorageChange();
+            return true;
+        }
+
+        @Override public byte[] generateKeyPair(int uid, String alias, String keyType,
+                int keySize) {
+            checkSystemCaller();
+            final String privateKeyAlias = Credentials.USER_PRIVATE_KEY + alias;
+            int keyTypeInt;
+            if (KeyProperties.KEY_ALGORITHM_RSA.equals(keyType)) {
+                keyTypeInt = NativeConstants.EVP_PKEY_RSA;
+            } else if (KeyProperties.KEY_ALGORITHM_EC.equals(keyType)) {
+                keyTypeInt = NativeConstants.EVP_PKEY_EC;
+            } else {
+                Log.e(TAG, "Invalid key type - failed to generate key " + alias);
+                return null;
+            }
+            if (!mKeyStore.generate(privateKeyAlias, -1, keyTypeInt, keySize,
+                    KeyStore.FLAG_ENCRYPTED, null)) {
+                Log.e(TAG, "Failed to generate key " + alias);
+                return null;
+            }
+            if (mKeyStore.contains(Credentials.USER_CERTIFICATE + alias)) {
+                if (!mKeyStore.delete(Credentials.USER_CERTIFICATE + alias)) {
+                    Log.e(TAG, "Failed to delete old certificate " + alias);
+                    if (!mKeyStore.delete(privateKeyAlias)) {
+                        Log.e(TAG, "Failed to delete generated private key after " +
+                                "certificate deletion failed for " + alias);
+                    }
+                    return null;
+                }
+            }
+            ExportResult exportResult = mKeyStore.exportKey(privateKeyAlias,
+                    KeymasterDefs.KM_KEY_FORMAT_X509, null, null);
+            if (exportResult.resultCode != KeyStore.NO_ERROR) {
+                Log.e(TAG, "Failed to generate key " + alias + " - error exporting public key");
+                return null;
+            }
+            final byte[] pubKeyBytes = exportResult.exportData;
+            setGrant(uid, alias, true);
+            return pubKeyBytes;
+        }
+
+        @Override public boolean setCertificate(int uid, String alias,
+                byte[] certificate) {
+            checkSystemCaller();
+            if (!hasGrantInternal(mDatabaseHelper.getReadableDatabase(), uid, alias)) {
+                Log.e(TAG, "Permission denied - " + uid + " + cannot set certificate for " + alias);
+                return false;
+            }
+            if (!mKeyStore.put(Credentials.USER_CERTIFICATE + alias, certificate, -1,
+                    KeyStore.FLAG_ENCRYPTED)) {
+                Log.e(TAG, "Failed to set user certificate " + alias);
                 return false;
             }
             broadcastStorageChange();
