@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b62fdd6f_c7c27e67",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1019164
+      },
+      "writtenOn": "2015-10-28T17:59:33Z",
+      "side": 1,
+      "message": "I get an SELinux denial message like the below, along with scon being set to null, when keychain_app doesn\u0027t have permission to access the caller\u0027s /proc directory  - I added a use_keychain macro to external/sepolicy/te_macros following the pattern of use_keystore, use_drmservice - so seemed to me that scon could \u003d\u003d null when there is an unanticipated caller and should be treated as a denial?\n\n10-27 23:59:30.479  1211  1211 W Binder_3: type\u003d1400 audit(0.0:4): avc: denied { search } for name\u003d\"1459\" dev\u003d\"proc\" ino\u003d17732 scontext\u003du:r:keychain_app:s0 tcontext\u003du:r:system_app:s0 tclass\u003ddir permissive\u003d0",
+      "parentUuid": "d6e9b12c_40e64e0e",
+      "revId": "f5a96b134f75d5a98ea7a968a858b67b908fd15e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3653edcb_231cea79",
         "filename": "src/com/android/keychain/KeyChainService.java",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-10-28T14:10:24Z",
       "side": 1,
       "message": "Not sure about the rationale for which exception gets used.  Should this one use SecurityException?",
+      "revId": "f5a96b134f75d5a98ea7a968a858b67b908fd15e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b62fdd6f_07dd7641",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1019164
+      },
+      "writtenOn": "2015-10-28T17:59:33Z",
+      "side": 1,
+      "message": "checkSystemCaller uses this exception for whatever reason. SecurityException would seem to make more sense, I can update this.",
+      "parentUuid": "3653edcb_231cea79",
       "revId": "f5a96b134f75d5a98ea7a968a858b67b908fd15e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
