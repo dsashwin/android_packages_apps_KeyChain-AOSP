@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6e9b12c_40e64e0e",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1010111
+      },
+      "writtenOn": "2015-10-28T14:10:24Z",
+      "side": 1,
+      "message": "If we need the scon \u003d\u003d null test, then we likely want a separate error message for it.",
+      "revId": "f5a96b134f75d5a98ea7a968a858b67b908fd15e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3653edcb_231cea79",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1010111
+      },
+      "writtenOn": "2015-10-28T14:10:24Z",
+      "side": 1,
+      "message": "Not sure about the rationale for which exception gets used.  Should this one use SecurityException?",
+      "revId": "f5a96b134f75d5a98ea7a968a858b67b908fd15e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
