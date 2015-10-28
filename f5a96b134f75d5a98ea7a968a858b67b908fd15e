@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "d65e11fd_180f8575",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1010111
+      },
+      "writtenOn": "2015-10-28T18:27:31Z",
+      "side": 1,
+      "message": "Looking at keystore and servicemanager, we do check for a failed getpidcon, but we log a separate error message.  I would just split the if statement into two and use different messages, with the first one not including the scon (since it is null) and indicating that it was unable to get the context of PID callingPid.",
+      "parentUuid": "b62fdd6f_c7c27e67",
+      "revId": "f5a96b134f75d5a98ea7a968a858b67b908fd15e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3653edcb_231cea79",
         "filename": "src/com/android/keychain/KeyChainService.java",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "checkSystemCaller uses this exception for whatever reason. SecurityException would seem to make more sense, I can update this.",
       "parentUuid": "3653edcb_231cea79",
+      "revId": "f5a96b134f75d5a98ea7a968a858b67b908fd15e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "366dadb4_53d72421",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1010111
+      },
+      "writtenOn": "2015-10-28T18:27:31Z",
+      "side": 1,
+      "message": "Doesn\u0027t really matter to me, probably a question for whoever wrote or maintains KeyChain.",
+      "parentUuid": "b62fdd6f_07dd7641",
       "revId": "f5a96b134f75d5a98ea7a968a858b67b908fd15e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
