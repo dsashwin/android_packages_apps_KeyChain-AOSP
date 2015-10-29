@@ -29,6 +29,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 import android.os.Binder;
 import android.os.IBinder;
 import android.os.Process;
+import android.os.SELinux;
 import android.os.UserHandle;
 import android.os.UserManager;
 import android.security.Credentials;
@@ -135,7 +136,8 @@ public class KeyChainService extends IntentService {
         }
 
         @Override public void installCaCertificate(byte[] caCertificate) {
-            checkCertInstallerOrSystemCaller();
+            checkCertInstallerOrSystemCaller(); // TODO: remove
+            checkAccess("installCaCertificate");
             checkUserRestriction();
             try {
                 synchronized (mTrustedCertificateStore) {
@@ -151,7 +153,8 @@ public class KeyChainService extends IntentService {
 
         @Override public boolean installKeyPair(byte[] privateKey, byte[] userCertificate,
                 String alias) {
-            checkCertInstallerOrSystemCaller();
+            checkCertInstallerOrSystemCaller(); // TODO: remove
+            checkAccess("installKeyPair");
             if (!mKeyStore.importKey(Credentials.USER_PRIVATE_KEY + alias, privateKey, -1,
                     KeyStore.FLAG_ENCRYPTED)) {
                 Log.e(TAG, "Failed to import private key " + alias);
@@ -176,7 +179,8 @@ public class KeyChainService extends IntentService {
 
         @Override public boolean reset() {
             // only Settings should be able to reset
-            checkSystemCaller();
+            checkSystemCaller(); // TODO: remove
+            checkAccess("reset");
             checkUserRestriction();
             removeAllGrants(mDatabaseHelper.getWritableDatabase());
             boolean ok = true;
@@ -196,7 +200,8 @@ public class KeyChainService extends IntentService {
 
         @Override public boolean deleteCaCertificate(String alias) {
             // only Settings should be able to delete
-            checkSystemCaller();
+            checkSystemCaller(); // TODO: remove
+            checkAccess("deleteCaCertificate");
             checkUserRestriction();
             boolean ok = true;
             synchronized (mTrustedCertificateStore) {
@@ -238,6 +243,18 @@ public class KeyChainService extends IntentService {
                 throw new SecurityException("User cannot modify credentials");
             }
         }
+        private void checkAccess(String access) {
+            int callingPid = Binder.getCallingPid();
+            String scon = SELinux.getPidContext(callingPid);
+            if (scon == null) {
+                throw new SecurityException("SELinux: KeyChain failed to get security context " +
+                        "for calling pid " + callingPid);
+            }
+            if (!SELinux.checkSELinuxAccess(scon, SELinux.getContext(), "keychain", access)) {
+                throw new SecurityException("SELinux: KeyChain caller with pid " + callingPid +
+                        " and context " + scon + " does not have access for " + access);
+            }
+        }
         /**
          * Returns null if actually caller is expected, otherwise return bad package to report
          */
@@ -247,12 +264,14 @@ public class KeyChainService extends IntentService {
         }
 
         @Override public boolean hasGrant(int uid, String alias) {
-            checkSystemCaller();
+            checkSystemCaller(); // TODO: remove
+            checkAccess("hasGrant");
             return hasGrantInternal(mDatabaseHelper.getReadableDatabase(), uid, alias);
         }
 
         @Override public void setGrant(int uid, String alias, boolean value) {
-            checkSystemCaller();
+            checkSystemCaller(); // TODO: remove
+            checkAccess("setGrant");
             setGrantInternal(mDatabaseHelper.getWritableDatabase(), uid, alias, value);
             broadcastStorageChange();
         }
