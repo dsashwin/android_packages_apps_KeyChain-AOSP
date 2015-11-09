@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "56030291_29302929",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2015-11-09T11:00:59Z",
+      "side": 1,
+      "message": "If you won\u0027t remove immediately after in a follow-up commit, could you put some explanation on check***Caller why it\u0027ll be safe to remove?",
+      "range": {
+        "startLine": 139,
+        "startChar": 48,
+        "endLine": 139,
+        "endChar": 63
+      },
+      "revId": "f5a96b134f75d5a98ea7a968a858b67b908fd15e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6e9b12c_40e64e0e",
         "filename": "src/com/android/keychain/KeyChainService.java",
         "patchSetId": 2
@@ -102,6 +125,24 @@
       "side": 1,
       "message": "Doesn\u0027t really matter to me, probably a question for whoever wrote or maintains KeyChain.",
       "parentUuid": "b62fdd6f_07dd7641",
+      "revId": "f5a96b134f75d5a98ea7a968a858b67b908fd15e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9609fab1_6e4f4bb8",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2015-11-09T11:00:59Z",
+      "side": 1,
+      "message": "SecurityException would be better. It\u0027s not consistent at the moment.\n\nThe IllegalStateException is there from when this was a hidden internal service, so it would have made more sense then.",
+      "parentUuid": "366dadb4_53d72421",
       "revId": "f5a96b134f75d5a98ea7a968a858b67b908fd15e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
