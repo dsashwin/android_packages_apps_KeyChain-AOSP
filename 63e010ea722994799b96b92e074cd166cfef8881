@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9015b4c1_891dd9df",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1022895
+      },
+      "writtenOn": "2016-11-18T19:03:35Z",
+      "side": 1,
+      "message": "Avoid using FLAG_ENCRYPTED, then you don\u0027t need to check unlocked.\n\nPreferably this could use the new generateKey APIs.",
+      "range": {
+        "startLine": 244,
+        "startChar": 29,
+        "endLine": 244,
+        "endChar": 43
+      },
+      "revId": "63e010ea722994799b96b92e074cd166cfef8881",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9015b4c1_4920010d",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1022895
+      },
+      "writtenOn": "2016-11-18T19:03:35Z",
+      "side": 1,
+      "message": "here too",
+      "range": {
+        "startLine": 271,
+        "startChar": 20,
+        "endLine": 271,
+        "endChar": 43
+      },
+      "revId": "63e010ea722994799b96b92e074cd166cfef8881",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
