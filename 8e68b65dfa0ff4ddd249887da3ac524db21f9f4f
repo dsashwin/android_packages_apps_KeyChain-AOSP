@@ -214,6 +214,24 @@
       "revId": "8e68b65dfa0ff4ddd249887da3ac524db21f9f4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2573a54_a7d900f1",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1078064
+      },
+      "writtenOn": "2017-09-27T16:51:25Z",
+      "side": 1,
+      "message": "Quick follow-up from from a conversation with Rubin:\n(1) I understand that we want to preserve the property that system cannot be granted access to app keys.\n(2) However with KeyChain that is exactly what\u0027s done - the user gives a key to the system (which can then let apps use it).\n\nTo preserve property (1) while enabling (2) for KeyStore-generated keys we propose to adopt Michael\u0027s  suggestion:\n- Have a flag set at key generation time that indicates this key is designated to be passed into KeyChain.\n- is_granted_to will be modified to let system access keys if, and only if, the key had said flag set at key generation time.\n\nThen the key would be duplicated by system.\n\nDoes that make sense?",
+      "parentUuid": "70fba586_4f51f144",
+      "revId": "8e68b65dfa0ff4ddd249887da3ac524db21f9f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
