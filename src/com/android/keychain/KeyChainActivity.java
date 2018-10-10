@@ -58,6 +58,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.concurrent.ExecutionException;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -226,9 +227,11 @@ public class KeyChainActivity extends Activity {
 
         @Override protected CertificateAdapter doInBackground(Void... params) {
             String[] aliasArray = mKeyStore.list(Credentials.USER_PRIVATE_KEY);
-            List<String> rawAliasList = ((aliasArray == null)
-                                      ? Collections.<String>emptyList()
-                                      : Arrays.asList(aliasArray));
+            List<String> rawAliasList = new LinkedList<String>();
+            for (String alias : aliasArray) {
+                rawAliasList.add(alias.substring(Credentials.USER_PRIVATE_KEY.length()));
+            }
+
             return new CertificateAdapter(mKeyStore, mContext,
                     rawAliasList.stream().filter(mInfoProvider::isUserSelectable).sorted()
                     .collect(Collectors.toList()));
