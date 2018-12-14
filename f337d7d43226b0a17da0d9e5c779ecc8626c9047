@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25b2076f_c2ee1e18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2018-12-14T13:26:42Z",
+      "side": 1,
+      "message": "It\u0027s customary to use the same Change-ID for cherry-picks as the original CL.",
+      "range": {
+        "startLine": 15,
+        "startChar": 11,
+        "endLine": 15,
+        "endChar": 52
+      },
+      "revId": "f337d7d43226b0a17da0d9e5c779ecc8626c9047",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
