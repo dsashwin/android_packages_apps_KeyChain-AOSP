@@ -1,0 +1,7 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Pavel Grafov <pgrafov@google.com>
+Submitted-by: Colin Cross <ccross@android.com>
+Submitted-at: Fri, 24 May 2019 13:43:34 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/packages/apps/KeyChain/+/969764
+Project: platform/packages/apps/KeyChain
+Branch: refs/heads/master
