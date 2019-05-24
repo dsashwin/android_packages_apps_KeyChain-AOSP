@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10274eab_f48b0557",
+        "filename": "robotests/src/com/android/keychain/KeyChainServiceRoboTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2019-05-24T11:34:13Z",
+      "side": 0,
+      "message": "Won\u0027t it break the test? setUp seems to be using it:\n\nmShadowPackageManager \u003d shadowOf(packageManager);",
+      "range": {
+        "startLine": 62,
+        "startChar": 16,
+        "endLine": 62,
+        "endChar": 0
+      },
+      "revId": "036c643f40dc60a93b5ba1b40687175d03f972c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
