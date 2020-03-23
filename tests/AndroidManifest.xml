@@ -38,17 +38,20 @@
         adb shell am start -n com.android.keychain.tests/com.android.keychain.tests.KeyChainTestActivity
     -->
     <application>
-        <service android:name="com.android.keychain.tests.KeyChainServiceTest">
+        <service android:name="com.android.keychain.tests.KeyChainServiceTest"
+            android:exported="true">
             <intent-filter>
                 <action android:name="com.android.keychain.tests.KeyChainServiceTest"/>
             </intent-filter>
         </service>
-        <activity android:name="com.android.keychain.tests.KeyChainTestActivity">
+        <activity android:name="com.android.keychain.tests.KeyChainTestActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="com.android.keychain.tests.KeyChainTestActivity"/>
             </intent-filter>
         </activity>
-        <activity android:name="com.android.keychain.tests.KeyChainSocketTestActivity">
+        <activity android:name="com.android.keychain.tests.KeyChainSocketTestActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="com.android.keychain.tests.KeyChainSocketTestActivity"/>
             </intent-filter>
