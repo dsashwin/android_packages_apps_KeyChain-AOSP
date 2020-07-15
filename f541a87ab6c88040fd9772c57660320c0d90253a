@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003879704",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1363361?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "00564502_55b853d0",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-15T14:18:16Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 254,
+        "startChar": 21,
+        "endLine": 254,
+        "endChar": 27
+      },
+      "revId": "f541a87ab6c88040fd9772c57660320c0d90253a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003879704",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1363361?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "507a45c9_f6c2947f",
+        "filename": "support/src/com/android/keychain/tests/support/KeyChainServiceTestSupport.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-15T14:18:16Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 26,
+        "startChar": 27,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "f541a87ab6c88040fd9772c57660320c0d90253a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003879704",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1363361?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4172e693_93781e32",
+        "filename": "support/src/com/android/keychain/tests/support/KeyChainServiceTestSupport.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-15T14:18:16Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 108,
+        "startChar": 15,
+        "endLine": 108,
+        "endChar": 21
+      },
+      "revId": "f541a87ab6c88040fd9772c57660320c0d90253a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
