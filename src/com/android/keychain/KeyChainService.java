@@ -27,6 +27,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.StringParceledListSlice;
+import android.net.wifi.hotspot2.pps.Credential;
 import android.os.Binder;
 import android.os.Build;
 import android.os.IBinder;
@@ -36,7 +37,9 @@ import android.security.Credentials;
 import android.security.IKeyChainService;
 import android.security.KeyChain;
 import android.security.KeyStore;
+import android.security.keymaster.KeyCharacteristics;
 import android.security.keymaster.KeymasterArguments;
+import android.security.keymaster.KeymasterBlob;
 import android.security.keymaster.KeymasterCertificateChain;
 import android.security.keystore.AttestationUtils;
 import android.security.keystore.DeviceIdAttestationException;
@@ -60,6 +63,7 @@ import java.security.KeyPair;
 import java.security.KeyPairGenerator;
 import java.security.NoSuchAlgorithmException;
 import java.security.NoSuchProviderException;
+import java.security.UnrecoverableKeyException;
 import java.security.cert.Certificate;
 import java.security.cert.CertificateEncodingException;
 import java.security.cert.CertificateException;
@@ -71,6 +75,8 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.SortedMap;
+import java.util.TreeMap;
 
 import javax.security.auth.x500.X500Principal;
 
@@ -630,7 +636,22 @@ public class KeyChainService extends IntentService {
                 }
             }
         }
+
+        @Override
+        public List<String> getUserCertificateAliases(String prefix, int uid) {
+            List<String> aliases = Arrays.asList(mKeyStore.list(prefix, uid));
+            return aliases;
+        }
+
+        @Override
+        public int getKeyCharacteristics(String alias, int uid,
+                KeyCharacteristics outCharacteristics) {
+            return mKeyStore.getKeyCharacteristics(alias, null, null,
+                    uid, outCharacteristics);
+        }
     };
+
+
 
     @Override public IBinder onBind(Intent intent) {
         if (IKeyChainService.class.getName().equals(intent.getAction())) {
