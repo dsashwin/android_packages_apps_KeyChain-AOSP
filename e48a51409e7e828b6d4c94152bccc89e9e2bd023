@@ -22,6 +22,52 @@
       "revId": "e48a51409e7e828b6d4c94152bccc89e9e2bd023",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "715aff96_4aba19ce",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2020-08-12T11:07:49Z",
+      "side": 1,
+      "message": "add permission check: checkSystemCaller()",
+      "range": {
+        "startLine": 642,
+        "startChar": 12,
+        "endLine": 642,
+        "endChar": 16
+      },
+      "revId": "e48a51409e7e828b6d4c94152bccc89e9e2bd023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87ae4f3a_1a3c1507",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2020-08-12T11:07:49Z",
+      "side": 1,
+      "message": "add permission check: checkSystemCaller()",
+      "range": {
+        "startLine": 648,
+        "startChar": 11,
+        "endLine": 648,
+        "endChar": 13
+      },
+      "revId": "e48a51409e7e828b6d4c94152bccc89e9e2bd023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
