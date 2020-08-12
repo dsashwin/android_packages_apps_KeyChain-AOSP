@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "534b467a_2fa7377f",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2020-08-12T11:05:55Z",
+      "side": 1,
+      "message": "Some of these imports seem unused. Did repo upload not complain? Or did you use repo upload --no-verify to skip the presubmit check?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 48
+      },
+      "revId": "e48a51409e7e828b6d4c94152bccc89e9e2bd023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
