@@ -16,6 +16,8 @@
 
 package com.android.keychain;
 
+import static android.security.KeyStore2.createKeyDescriptor;
+
 import android.annotation.NonNull;
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -39,6 +41,10 @@ import android.security.Credentials;
 import android.security.IKeyChainAliasCallback;
 import android.security.KeyChain;
 import android.security.KeyStore;
+import android.security.KeyStore2;
+import android.security.KeyStoreException;
+import android.system.keystore2.Domain;
+import android.system.keystore2.KeyDescriptor;
 import android.util.Log;
 import android.view.ContextThemeWrapper;
 import android.view.LayoutInflater;
@@ -83,7 +89,7 @@ public class KeyChainActivity extends Activity {
     // get do file I/O in the remote keystore process and while they
     // do not cause StrictMode violations, they logically should not
     // be done on the UI thread.
-    private KeyStore mKeyStore = KeyStore.getInstance();
+    private KeyStore2 mKeyStore = KeyStore2.getInstance();
 
     // A dialog to show the user while the KeyChain Activity is loading the
     // certificates.
@@ -129,10 +135,10 @@ public class KeyChainActivity extends Activity {
         // Start loading the set of certs to choose from now- if device policy doesn't return an
         // alias, having aliases loading already will save some time waiting for UI to start.
         KeyInfoProvider keyInfoProvider = new KeyInfoProvider() {
-            public boolean isUserSelectable(String alias) {
+            public boolean isUserSelectable(KeyDescriptor key) {
                 try (KeyChain.KeyChainConnection connection =
                         KeyChain.bind(KeyChainActivity.this)) {
-                    return connection.getService().isUserSelectable(alias);
+                    return connection.getService().isUserSelectable(key.alias);
                 }
                 catch (InterruptedException ignored) {
                     Log.e(TAG, "interrupted while checking if key is user-selectable", ignored);
@@ -284,11 +290,11 @@ public class KeyChainActivity extends Activity {
 
     @VisibleForTesting
     public static class CertificateParametersFilter {
-        private final KeyStore mKeyStore;
+        private final KeyStore2 mKeyStore;
         private final List<String> mKeyTypes;
         private final List<X500Principal> mIssuers;
 
-        public CertificateParametersFilter(KeyStore keyStore,
+        public CertificateParametersFilter(KeyStore2 keyStore,
                 @NonNull String[] keyTypes, @NonNull ArrayList<byte[]> issuers) {
             mKeyStore = keyStore;
             mKeyTypes = Arrays.asList(keyTypes);
@@ -304,16 +310,16 @@ public class KeyChainActivity extends Activity {
             }
         }
 
-        public boolean shouldPresentCertificate(String alias) {
-            X509Certificate cert = loadCertificate(mKeyStore, alias);
+        public boolean shouldPresentCertificate(KeyDescriptor key) {
+            X509Certificate cert = loadCertificate(mKeyStore, key);
             // If there's no certificate associated with the alias, skip.
             if (cert == null) {
-                Log.i(TAG, String.format("No certificate associated with alias %s", alias));
+                Log.i(TAG, String.format("No certificate associated with alias %s", key.alias));
                 return false;
             }
-            List<X509Certificate> certChain = new ArrayList(loadCertificateChain(mKeyStore, alias));
+            List<X509Certificate> certChain = new ArrayList(loadCertificateChain(mKeyStore, key));
             Log.i(TAG, String.format("Inspecting certificate %s aliased with %s, chain length %d",
-                        cert.getSubjectDN().getName(), alias, certChain.size()));
+                        cert.getSubjectDN().getName(), key.alias, certChain.size()));
 
             // If the caller has provided a list of key types to restrict the certificates
             // offered for selection, skip this alias if the key algorithm is not in that
@@ -358,12 +364,12 @@ public class KeyChainActivity extends Activity {
 
     @VisibleForTesting
     static class AliasLoader extends AsyncTask<Void, Void, CertificateAdapter> {
-        private final KeyStore mKeyStore;
+        private final KeyStore2 mKeyStore;
         private final Context mContext;
         private final KeyInfoProvider mInfoProvider;
         private final CertificateParametersFilter mCertificateFilter;
 
-        public AliasLoader(KeyStore keyStore, Context context, KeyInfoProvider infoProvider,
+        public AliasLoader(KeyStore2 keyStore, Context context, KeyInfoProvider infoProvider,
                 CertificateParametersFilter certificateFilter) {
           mKeyStore = keyStore;
           mContext = context;
@@ -372,20 +378,24 @@ public class KeyChainActivity extends Activity {
         }
 
         @Override protected CertificateAdapter doInBackground(Void... params) {
-            String[] aliasArray = mKeyStore.list(Credentials.USER_PRIVATE_KEY);
-            List<String> rawAliasList = ((aliasArray == null)
-                                      ? Collections.<String>emptyList()
-                                      : Arrays.asList(aliasArray));
+            KeyDescriptor[] keyArray = null;
+            try {
+                keyArray = mKeyStore.list(Domain.APP, 0);
+            } catch (KeyStoreException e) {
+            }
+            List<KeyDescriptor> rawKeyList = ((keyArray == null)
+                                      ? Collections.<KeyDescriptor>emptyList()
+                                      : Arrays.asList(keyArray));
 
             return new CertificateAdapter(mKeyStore, mContext,
-                    rawAliasList.stream().filter(mInfoProvider::isUserSelectable)
+                    rawKeyList.stream().filter(mInfoProvider::isUserSelectable)
                     .filter(mCertificateFilter::shouldPresentCertificate)
                     .sorted().collect(Collectors.toList()));
         }
     }
 
     private void displayCertChooserDialog(final CertificateAdapter adapter) {
-        if (adapter.mAliases.isEmpty()) {
+        if (adapter.mKeys.isEmpty()) {
             Log.w(TAG, "Should not be asked to display the cert chooser without aliases.");
             finish(null);
             return;
@@ -404,12 +414,18 @@ public class KeyChainActivity extends Activity {
 
         if (alias != null) {
             // if alias was requested, set it if found
-            int adapterPosition = adapter.mAliases.indexOf(alias);
+            int adapterPosition = -1;
+            for (int i = adapter.mKeys.size() - 1; i >= 0; i--) {
+                if (alias.equals(adapter.mKeys.get(i).alias)) {
+                    adapterPosition = i;
+                    break;
+                }
+            }
             if (adapterPosition != -1) {
                 // increase by 1 to account for item 0 being the header.
                 selectedItem = adapterPosition + 1;
             }
-        } else if (adapter.mAliases.size() == 1) {
+        } else if (adapter.mKeys.size() == 1) {
             // if only one choice, preselect it
             selectedItem = 1;
         }
@@ -421,7 +437,7 @@ public class KeyChainActivity extends Activity {
                     int listViewPosition = lv.getCheckedItemPosition();
                     int adapterPosition = listViewPosition-1;
                     String alias = ((adapterPosition >= 0)
-                                    ? adapter.getItem(adapterPosition)
+                                    ? adapter.getItem(adapterPosition).alias
                                     : null);
                     Log.i(TAG, String.format("User chose: %s", alias));
                     finish(alias);
@@ -499,22 +515,23 @@ public class KeyChainActivity extends Activity {
 
     @VisibleForTesting
     static class CertificateAdapter extends BaseAdapter {
-        private final List<String> mAliases;
+        private final List<KeyDescriptor> mKeys;
         private final List<String> mSubjects = new ArrayList<String>();
-        private final KeyStore mKeyStore;
+        private final KeyStore2 mKeyStore;
         private final Context mContext;
 
-        private CertificateAdapter(KeyStore keyStore, Context context, List<String> aliases) {
-            mAliases = aliases;
-            mSubjects.addAll(Collections.nCopies(aliases.size(), (String) null));
+        private CertificateAdapter(KeyStore2 keyStore, Context context,
+                List<KeyDescriptor> keys) {
+            mKeys = keys;
+            mSubjects.addAll(Collections.nCopies(keys.size(), (String) null));
             mKeyStore = keyStore;
             mContext = context;
         }
         @Override public int getCount() {
-            return mAliases.size();
+            return mKeys.size();
         }
-        @Override public String getItem(int adapterPosition) {
-            return mAliases.get(adapterPosition);
+        @Override public KeyDescriptor getItem(int adapterPosition) {
+            return mKeys.get(adapterPosition);
         }
         @Override public long getItemId(int adapterPosition) {
             return adapterPosition;
@@ -533,9 +550,9 @@ public class KeyChainActivity extends Activity {
                 holder = (ViewHolder) view.getTag();
             }
 
-            String alias = mAliases.get(adapterPosition);
+            KeyDescriptor key = mKeys.get(adapterPosition);
 
-            holder.mAliasTextView.setText(alias);
+            holder.mAliasTextView.setText(key.alias);
 
             String subject = mSubjects.get(adapterPosition);
             if (subject == null) {
@@ -555,7 +572,7 @@ public class KeyChainActivity extends Activity {
          * Returns true if there are keys to choose from.
          */
         public boolean hasKeysToChoose() {
-            return !mAliases.isEmpty();
+            return !mKeys.isEmpty();
         }
 
         private class CertLoader extends AsyncTask<Void, Void, String> {
@@ -566,8 +583,8 @@ public class KeyChainActivity extends Activity {
                 mSubjectView = subjectView;
             }
             @Override protected String doInBackground(Void... params) {
-                String alias = mAliases.get(mAdapterPosition);
-                X509Certificate cert = loadCertificate(mKeyStore, alias);
+                KeyDescriptor key = mKeys.get(mAdapterPosition);
+                X509Certificate cert = loadCertificate(mKeyStore, key);
                 if (cert == null) {
                     return null;
                 }
@@ -672,10 +689,14 @@ public class KeyChainActivity extends Activity {
         finish(null);
     }
 
-    private static X509Certificate loadCertificate(KeyStore keyStore, String alias) {
-        byte[] bytes = keyStore.get(Credentials.USER_CERTIFICATE + alias);
+    private static X509Certificate loadCertificate(KeyStore2 keyStore, KeyDescriptor key) {
+        byte[] bytes = null;
+        try {
+            bytes = keyStore.getKeyEntry(key).metadata.certificate;
+        } catch (KeyStoreException e) {
+        }
         if (bytes == null) {
-            Log.i(TAG, String.format("Missing user certificate for key alias %s", alias));
+            Log.i(TAG, String.format("Missing user certificate for key alias %s", key.alias));
             return null;
         }
         InputStream in = new ByteArrayInputStream(bytes);
@@ -688,17 +709,22 @@ public class KeyChainActivity extends Activity {
         }
     }
 
-    private static List<X509Certificate> loadCertificateChain(KeyStore keyStore, String alias) {
-        byte[] chainBytes = keyStore.get(Credentials.CA_CERTIFICATE + alias);
+    private static List<X509Certificate> loadCertificateChain(KeyStore2 keyStore,
+            KeyDescriptor key) {
+        byte[] chainBytes = null;
+        try {
+            chainBytes = keyStore.getKeyEntry(key).metadata.certificateChain;
+        } catch (KeyStoreException e) {
+        }
         if (chainBytes == null) {
-            Log.i(TAG, String.format("Missing certificate chain for key alias %s", alias));
+            Log.i(TAG, String.format("Missing certificate chain for key alias %s", key.alias));
             return Collections.emptyList();
         }
 
         try {
             return Credentials.convertFromPem(chainBytes);
         } catch (IOException | CertificateException e) {
-            Log.w(TAG, String.format("Error parsing certificate chain for alias %s", alias), e);
+            Log.w(TAG, String.format("Error parsing certificate chain for alias %s", key.alias), e);
             return Collections.emptyList();
         }
     }
