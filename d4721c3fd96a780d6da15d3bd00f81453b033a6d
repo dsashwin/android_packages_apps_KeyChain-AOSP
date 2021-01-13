@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09d5f72e_4e355afb",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2021-01-13T00:36:03Z",
+      "side": 1,
+      "message": "I think I forget to implement the corresponding logic in Keystore Spi that handles this pseudo-alias appropriately.",
+      "range": {
+        "startLine": 185,
+        "startChar": 23,
+        "endLine": 185,
+        "endChar": 74
+      },
+      "revId": "d4721c3fd96a780d6da15d3bd00f81453b033a6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
