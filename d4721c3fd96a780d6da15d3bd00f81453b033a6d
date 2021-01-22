@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3d34156_e67207db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2021-01-22T16:54:46Z",
+      "side": 1,
+      "message": "The problem with this CL is that it does not support Keystore 1.0 any more. There is no big topic that goes from Keystore 1 to 2. It need to support both, so that we can enable keystore gradually.",
+      "revId": "d4721c3fd96a780d6da15d3bd00f81453b033a6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86355a37_7ab9e3fa",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2021-01-22T16:54:46Z",
+      "side": 1,
+      "message": "It does.",
+      "range": {
+        "startLine": 182,
+        "startChar": 16,
+        "endLine": 182,
+        "endChar": 65
+      },
+      "revId": "d4721c3fd96a780d6da15d3bd00f81453b033a6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09d5f72e_4e355afb",
