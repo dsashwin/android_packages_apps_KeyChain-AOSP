@@ -41,6 +41,5 @@ interface IKeyChainServiceTestSupport {
     boolean removeKeyPair(String alias);
     void setUserSelectable(String alias, boolean isUserSelectable);
     int generateKeyPair(in String algorithm, in ParcelableKeyGenParameterSpec spec);
-    int attestKey(in String alias, in byte[] challenge, in int[] idAttestationFlags);
     boolean setKeyPairCertificate(String alias, in byte[] userCert, in byte[] certChain);
 }

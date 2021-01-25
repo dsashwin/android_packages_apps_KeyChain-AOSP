@@ -36,11 +36,11 @@ import android.os.Looper;
 import android.os.RemoteException;
 import android.os.ServiceManager;
 import android.os.UserManager;
-import android.security.Credentials;
 import android.security.IKeyChainAliasCallback;
 import android.security.KeyChain;
-import android.security.KeyStore;
 import android.stats.devicepolicy.DevicePolicyEnums;
+import android.security.IKeyChainAliasCallback;
+import android.security.KeyChain;
 import android.util.Log;
 import android.view.ContextThemeWrapper;
 import android.view.LayoutInflater;
@@ -56,15 +56,17 @@ import com.android.internal.annotations.VisibleForTesting;
 import com.android.keychain.internal.KeyInfoProvider;
 import org.bouncycastle.asn1.x509.X509Name;
 
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
-import java.io.InputStream;
+import java.security.KeyStore;
+import java.security.KeyStoreException;
+import java.security.NoSuchAlgorithmException;
+import java.security.cert.Certificate;
 import java.security.cert.CertificateException;
-import java.security.cert.CertificateFactory;
 import java.security.cert.X509Certificate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Enumeration;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -85,7 +87,21 @@ public class KeyChainActivity extends Activity {
     // get do file I/O in the remote keystore process and while they
     // do not cause StrictMode violations, they logically should not
     // be done on the UI thread.
-    private KeyStore mKeyStore = KeyStore.getInstance();
+    private KeyStore mKeyStoreCache = null;
+
+    private KeyStore getKeyStore() {
+        if (mKeyStoreCache == null) {
+            try {
+                mKeyStoreCache = KeyStore.getInstance("AndroidKeyStore");
+                mKeyStoreCache.load(null);
+            } catch (KeyStoreException | IOException | NoSuchAlgorithmException
+                    | CertificateException e) {
+                Log.e(TAG, "Error opening AndroidKeyStore.", e);
+                throw new RuntimeException("Error opening AndroidKeyStore.", e);
+            }
+        }
+        return mKeyStoreCache;
+    }
 
     // A dialog to show the user while the KeyChain Activity is loading the
     // certificates.
@@ -164,8 +180,8 @@ public class KeyChainActivity extends Activity {
             Log.i(TAG, "Issuers specified, will be listed later.");
         }
 
-        final AliasLoader loader = new AliasLoader(mKeyStore, this, keyInfoProvider,
-                new CertificateParametersFilter(mKeyStore, keyTypes, issuers));
+        final AliasLoader loader = new AliasLoader(getKeyStore(), this, keyInfoProvider,
+                new CertificateParametersFilter(getKeyStore(), keyTypes, issuers));
         loader.execute();
 
         final IKeyChainAliasCallback.Stub callback = new IKeyChainAliasCallback.Stub() {
@@ -370,13 +386,13 @@ public class KeyChainActivity extends Activity {
 
     @VisibleForTesting
     static class AliasLoader extends AsyncTask<Void, Void, CertificateAdapter> {
-        private final KeyStore mKeyStore;
+        private final java.security.KeyStore mKeyStore;
         private final Context mContext;
         private final KeyInfoProvider mInfoProvider;
         private final CertificateParametersFilter mCertificateFilter;
 
-        public AliasLoader(KeyStore keyStore, Context context, KeyInfoProvider infoProvider,
-                CertificateParametersFilter certificateFilter) {
+        public AliasLoader(java.security.KeyStore keyStore, Context context,
+                KeyInfoProvider infoProvider, CertificateParametersFilter certificateFilter) {
           mKeyStore = keyStore;
           mContext = context;
           mInfoProvider = infoProvider;
@@ -384,10 +400,19 @@ public class KeyChainActivity extends Activity {
         }
 
         @Override protected CertificateAdapter doInBackground(Void... params) {
-            String[] aliasArray = mKeyStore.list(Credentials.USER_PRIVATE_KEY);
-            List<String> rawAliasList = ((aliasArray == null)
-                                      ? Collections.<String>emptyList()
-                                      : Arrays.asList(aliasArray));
+            List<String> rawAliasList = new ArrayList<>();
+            try {
+                Enumeration<String> aliases = mKeyStore.aliases();
+                while (aliases.hasMoreElements()) {
+                    String alias = aliases.nextElement();
+                    if (mKeyStore.isKeyEntry(alias)) {
+                        rawAliasList.add(alias);
+                    }
+                }
+            } catch (KeyStoreException e) {
+                Log.e(TAG, "Error while loading entries from keystore. "
+                        + "List may be empty or incomplete.");
+            }
 
             return new CertificateAdapter(mKeyStore, mContext,
                     rawAliasList.stream().filter(mInfoProvider::isUserSelectable)
@@ -516,7 +541,8 @@ public class KeyChainActivity extends Activity {
         private final KeyStore mKeyStore;
         private final Context mContext;
 
-        private CertificateAdapter(KeyStore keyStore, Context context, List<String> aliases) {
+        private CertificateAdapter(KeyStore keyStore, Context context,
+                List<String> aliases) {
             mAliases = aliases;
             mSubjects.addAll(Collections.nCopies(aliases.size(), (String) null));
             mKeyStore = keyStore;
@@ -684,34 +710,45 @@ public class KeyChainActivity extends Activity {
         finish(null);
     }
 
-    private static X509Certificate loadCertificate(KeyStore keyStore, String alias) {
-        byte[] bytes = keyStore.get(Credentials.USER_CERTIFICATE + alias);
-        if (bytes == null) {
-            Log.i(TAG, String.format("Missing user certificate for key alias %s", alias));
-            return null;
-        }
-        InputStream in = new ByteArrayInputStream(bytes);
+    private static X509Certificate loadCertificate(java.security.KeyStore keyStore, String alias) {
+        Certificate cert = null;
         try {
-            CertificateFactory cf = CertificateFactory.getInstance("X.509");
-            return (X509Certificate)cf.generateCertificate(in);
-        } catch (CertificateException ignored) {
-            Log.w(TAG, "Error generating certificate", ignored);
+            cert = keyStore.getCertificate(alias);
+        } catch (KeyStoreException e) {
+            Log.e(TAG, String.format("Error trying to retrieve certificate for \"%s\".", alias), e);
             return null;
         }
+        if (cert != null) {
+            if (cert instanceof X509Certificate) {
+                return (X509Certificate) cert;
+            } else {
+                Log.w(TAG, String.format("Certificate associated with alias \"%s\" is not X509.",
+                        alias));
+            }
+        }
+        return null;
     }
 
-    private static List<X509Certificate> loadCertificateChain(KeyStore keyStore, String alias) {
-        byte[] chainBytes = keyStore.get(Credentials.CA_CERTIFICATE + alias);
-        if (chainBytes == null) {
-            Log.i(TAG, String.format("Missing certificate chain for key alias %s", alias));
-            return Collections.emptyList();
-        }
-
+    private static List<X509Certificate> loadCertificateChain(java.security.KeyStore keyStore,
+            String alias) {
+        Certificate[] certs = null;
         try {
-            return Credentials.convertFromPem(chainBytes);
-        } catch (IOException | CertificateException e) {
-            Log.w(TAG, String.format("Error parsing certificate chain for alias %s", alias), e);
+            certs = keyStore.getCertificateChain(alias);
+        } catch (KeyStoreException e) {
+            Log.e(TAG, String.format("Error trying to retrieve certificate chain for \"%s\".",
+                    alias), e);
             return Collections.emptyList();
         }
+        List<X509Certificate> result = new ArrayList<>();
+        for (int i = 0; i < certs.length; ++i) {
+            if (certs[i] instanceof X509Certificate) {
+                result.add((X509Certificate) certs[i]);
+            } else {
+                Log.w(TAG,
+                        String.format("A certificate in the chain of alias \"%s\" is not X509."));
+                return Collections.emptyList();
+            }
+        }
+        return result;
     }
 }

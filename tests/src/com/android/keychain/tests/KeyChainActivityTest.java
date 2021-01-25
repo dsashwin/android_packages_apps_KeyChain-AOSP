@@ -24,7 +24,6 @@ import static org.mockito.Mockito.when;
 
 import android.platform.test.annotations.LargeTest;
 import android.security.Credentials;
-import android.security.KeyStore;
 import android.util.Base64;
 import androidx.test.runner.AndroidJUnit4;
 import java.io.ByteArrayInputStream;
@@ -34,6 +33,8 @@ import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.nio.charset.StandardCharsets;
+import java.security.KeyStore;
+import java.security.KeyStoreException;
 import java.security.cert.Certificate;
 import java.security.cert.CertificateEncodingException;
 import java.security.cert.CertificateException;
@@ -140,8 +141,8 @@ public final class KeyChainActivityTest {
 
     @Test
     public void testCertificateParametersFilter_filtersByIntermediateIssuer()
-            throws InterruptedException, ExecutionException, CancellationException,
-            TimeoutException, IOException, CertificateEncodingException {
+            throws CancellationException, IOException, CertificateEncodingException,
+                    KeyStoreException {
         KeyStore keyStore = prepareKeyStoreWithLongChainCertificates();
 
         assertThat(createCheckerForIssuer(keyStore, ROOT_SUBJECT)
@@ -157,14 +158,13 @@ public final class KeyChainActivityTest {
     // Return a KeyStore instance that has both a client certificate as well as a certificate
     // chain associated with it.
     private KeyStore prepareKeyStoreWithLongChainCertificates()
-            throws IOException, CertificateEncodingException {
+            throws IOException, CertificateEncodingException, KeyStoreException {
         KeyStore keyStore = mock(KeyStore.class);
-        when(keyStore.get(Credentials.USER_CERTIFICATE + "client")).thenReturn(mLeafRsaCertificate);
+        when(keyStore.getCertificate("client"))
+                .thenReturn(parseCertificate(mLeafRsaCertificate));
         Certificate[] intermediates = new Certificate[] {
             parseCertificate(mRootRsaCertificate), parseCertificate(mIntermediateRsaCertificate)};
-        byte[] intermediatesPem = convertToPem(intermediates);
-        assertThat(intermediatesPem).isNotNull();
-        when(keyStore.get(Credentials.CA_CERTIFICATE + "client")).thenReturn(intermediatesPem);
+        when(keyStore.getCertificateChain("client")).thenReturn(intermediates);
 
         return keyStore;
     }
