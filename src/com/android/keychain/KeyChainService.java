@@ -393,6 +393,12 @@ public class KeyChainService extends IntentService {
             // anchor separately and independently of CA certificates, at which point this code
             // should be removed.
             if (CERT_INSTALLER_PACKAGE.equals(callingPackage())) {
+                try {
+                    X509Certificate cert = parseCertificate(caCertificate);
+                    caCertificate = Credentials.convertToPem(cert);
+                } catch (IOException | CertificateException e) {
+                    Log.w(TAG, "Failed converting CA certificate for VPN trust anchor", e);
+                }
                 final boolean result = mKeyStore.put(
                         String.format("%s%s %s", Credentials.CA_CERTIFICATE, subject, alias),
                         caCertificate, Process.SYSTEM_UID,
