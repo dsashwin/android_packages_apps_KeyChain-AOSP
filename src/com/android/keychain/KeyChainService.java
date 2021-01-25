@@ -35,14 +35,20 @@ import android.os.UserHandle;
 import android.security.Credentials;
 import android.security.IKeyChainService;
 import android.security.KeyChain;
-import android.security.KeyStore;
+import android.security.KeyStore2;
 import android.security.keymaster.KeymasterArguments;
 import android.security.keymaster.KeymasterCertificateChain;
+import android.security.keystore.AndroidKeyStoreProvider;
 import android.security.keystore.AttestationUtils;
 import android.security.keystore.DeviceIdAttestationException;
 import android.security.keystore.KeyGenParameterSpec;
+import android.security.keystore.KeyProperties;
 import android.security.keystore.ParcelableKeyGenParameterSpec;
 import android.security.keystore.StrongBoxUnavailableException;
+import android.security.keystore2.AndroidKeyStoreLoadStoreParameter;
+import android.system.keystore2.Domain;
+import android.system.keystore2.KeyDescriptor;
+import android.system.keystore2.KeyPermission;
 import android.text.TextUtils;
 import android.util.Base64;
 import android.util.Log;
@@ -54,10 +60,13 @@ import com.android.keychain.internal.GrantsDatabase;
 import com.android.org.conscrypt.TrustedCertificateStore;
 
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.security.InvalidAlgorithmParameterException;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
+import java.security.KeyStore;
+import java.security.KeyStoreException;
 import java.security.NoSuchAlgorithmException;
 import java.security.NoSuchProviderException;
 import java.security.cert.Certificate;
@@ -67,7 +76,9 @@ import java.security.cert.CertificateFactory;
 import java.security.cert.X509Certificate;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
+import java.util.Enumeration;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -79,21 +90,36 @@ public class KeyChainService extends IntentService {
     private static final String TAG = "KeyChain";
     private static final String CERT_INSTALLER_PACKAGE = "com.android.certinstaller";
     private final Set<Integer> ALLOWED_UIDS = Collections.unmodifiableSet(
-            new HashSet(Arrays.asList(KeyStore.UID_SELF, Process.WIFI_UID)));
+            new HashSet(Arrays.asList(android.security.KeyStore.UID_SELF, Process.WIFI_UID)));
 
     /** created in onCreate(), closed in onDestroy() */
     private GrantsDatabase mGrantsDb;
     private Injector mInjector;
-    private final KeyStore mKeyStore = KeyStore.getInstance();
+    private KeyStore mKeyStoreCache;
 
     public KeyChainService() {
         super(KeyChainService.class.getSimpleName());
         mInjector = new Injector();
     }
 
+    private KeyStore getKeyStore() {
+        if (mKeyStoreCache == null) {
+            try {
+                mKeyStoreCache = KeyStore.getInstance("AndroidKeyStore");
+                mKeyStoreCache.load(null);
+            } catch (KeyStoreException | IOException | NoSuchAlgorithmException
+                    | CertificateException e) {
+                Log.e(TAG, "Error opening AndroidKeyStore.", e);
+                throw new RuntimeException("Error opening AndroidKeyStore.", e);
+            }
+        }
+        return mKeyStoreCache;
+    }
+
+
     @Override public void onCreate() {
         super.onCreate();
-        mGrantsDb = new GrantsDatabase(this, new KeyStoreAliasesProvider(mKeyStore));
+        mGrantsDb = new GrantsDatabase(this, new KeyStoreAliasesProvider(getKeyStore()));
     }
 
     @Override
@@ -112,21 +138,33 @@ public class KeyChainService extends IntentService {
 
         @Override
         public List<String> getExistingKeyAliases() {
-            List<String> aliases = new ArrayList<String>();
-            String[] keyStoreAliases = mKeyStore.list(Credentials.USER_PRIVATE_KEY);
-            if (keyStoreAliases == null) {
-                return aliases;
+            List<String> keyStoreAliases = new ArrayList<>();
+            try {
+                Enumeration<String> aliases = mKeyStore.aliases();
+                while (aliases.hasMoreElements()) {
+                    String alias = aliases.nextElement();
+                    if (!alias.startsWith(LockPatternUtils.SYNTHETIC_PASSWORD_KEY_PREFIX)) {
+                        if (mKeyStore.isKeyEntry(alias)) {
+                            keyStoreAliases.add(alias);
+                        }
+                    }
+                }
+            } catch (KeyStoreException e) {
+                Log.e(TAG, "Error while loading entries from keystore. "
+                        + "List may be empty or incomplete.");
             }
 
-            for (String alias: keyStoreAliases) {
-                Log.w(TAG, "Got Alias from KeyStore: " + alias);
-                String unPrefixedAlias = alias.replaceFirst("^" + Credentials.USER_PRIVATE_KEY, "");
-                if (!unPrefixedAlias.startsWith(LockPatternUtils.SYNTHETIC_PASSWORD_KEY_PREFIX)) {
-                    aliases.add(unPrefixedAlias);
-                }
-            }
-            return aliases;
+            return keyStoreAliases;
         }
+    }
+
+    private KeyDescriptor makeKeyDescriptor(String alias) {
+        KeyDescriptor key = new KeyDescriptor();
+        key.domain = Domain.APP;
+        key.nspace = KeyProperties.NAMESPACE_APPLICATION;
+        key.alias = alias;
+        key.blob = null;
+        return key;
     }
 
     private final IKeyChainService.Stub mIKeyChainService = new IKeyChainService.Stub() {
@@ -140,24 +178,59 @@ public class KeyChainService extends IntentService {
                 return null;
             }
 
-            final String keystoreAlias = Credentials.USER_PRIVATE_KEY + alias;
-            final int uid = mInjector.getCallingUid();
-            Log.i(TAG, String.format("UID %d will be granted access to %s", uid, keystoreAlias));
-            return mKeyStore.grant(keystoreAlias, uid);
+            final int granteeUid = mInjector.getCallingUid();
+
+            if (AndroidKeyStoreProvider.isKeystore2Enabled()) {
+                KeyStore2 keyStore2 = KeyStore2.getInstance();
+                try {
+                    KeyDescriptor grant = keyStore2.grant(makeKeyDescriptor(alias), granteeUid,
+                            KeyPermission.USE | KeyPermission.GET_INFO);
+                    return String.format(KeyChain.GRANT_ALIAS_PREFIX + "%016X", grant.nspace);
+                } catch (android.security.KeyStoreException e) {
+                    Log.e(TAG, "Failed to grant " + alias + " to uid: " + granteeUid, e);
+                    return null;
+                }
+            } else {
+                android.security.KeyStore keyStore = android.security.KeyStore.getInstance();
+                final String keystoreAlias = Credentials.USER_PRIVATE_KEY + alias;
+                Log.i(TAG, String.format("UID %d will be granted access to %s", granteeUid,
+                        keystoreAlias));
+                return keyStore.grant(keystoreAlias, granteeUid);
+            }
         }
 
         @Override public byte[] getCertificate(String alias) {
             if (!hasGrant(alias)) {
                 return null;
             }
-            return mKeyStore.get(Credentials.USER_CERTIFICATE + alias);
+            try {
+                return getKeyStore().getCertificate(alias).getEncoded();
+            } catch (KeyStoreException | CertificateEncodingException e) {
+                Log.e(TAG, "Failed to retrieve certificate.", e);
+                return null;
+            }
         }
 
         @Override public byte[] getCaCertificates(String alias) {
             if (!hasGrant(alias)) {
                 return null;
             }
-            return mKeyStore.get(Credentials.CA_CERTIFICATE + alias);
+            KeyStore keyStore = getKeyStore();
+            try {
+                if (keyStore.isCertificateEntry(alias)) {
+                    return keyStore.getCertificate(alias).getEncoded();
+                } else {
+                    Certificate[] certs = keyStore.getCertificateChain(alias);
+                    ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+                    for (Certificate certificate : certs) {
+                        outputStream.write(certificate.getEncoded());
+                    }
+                    return outputStream.toByteArray();
+                }
+            } catch (KeyStoreException | CertificateEncodingException | IOException e) {
+                Log.e(TAG, "Failed to retrieve certificate(s) from AndroidKeyStore.", e);
+                return null;
+            }
         }
 
         @Override public boolean isUserSelectable(String alias) {
@@ -188,21 +261,9 @@ public class KeyChainService extends IntentService {
             }
             // Validate the alias here to avoid relying on KeyGenParameterSpec c'tor preventing
             // the creation of a KeyGenParameterSpec instance with a non-empty alias.
-            if (TextUtils.isEmpty(alias) || spec.getUid() != KeyStore.UID_SELF) {
+            if (TextUtils.isEmpty(alias) || spec.getUid() != android.security.KeyStore.UID_SELF) {
                 Log.e(TAG, "Cannot generate key pair with empty alias or specified uid.");
                 return KeyChain.KEY_GEN_MISSING_ALIAS;
-            }
-
-            if (spec.getAttestationChallenge() != null) {
-                Log.e(TAG, "Key generation request should not include an Attestation challenge.");
-                return KeyChain.KEY_GEN_SUPERFLUOUS_ATTESTATION_CHALLENGE;
-            }
-
-            if (!removeKeyPair(alias)) {
-                Log.e(TAG, "Failed to remove previously-installed alias " + alias);
-                //TODO: Introduce a different error code in R to distinguish the failure to remove
-                // old keys from other failures.
-                return KeyChain.KEY_GEN_FAILURE;
             }
 
             try {
@@ -233,7 +294,7 @@ public class KeyChainService extends IntentService {
             }
         }
 
-        @Override public int attestKey(
+        public int attestKey(
                 String alias, byte[] attestationChallenge,
                 int[] idAttestationFlags,
                 KeymasterCertificateChain attestationChain) {
@@ -284,46 +345,72 @@ public class KeyChainService extends IntentService {
                 KeymasterCertificateChain attestationChain,
                 KeymasterArguments attestArgs) {
 
-            final String keystoreAlias = Credentials.USER_PRIVATE_KEY + alias;
-            final int errorCode = mKeyStore.attestKey(keystoreAlias, attestArgs, attestationChain);
-            if (errorCode != KeyStore.NO_ERROR) {
-                Log.e(TAG, String.format("Failure attesting for key %s: %d", alias, errorCode));
-                if (errorCode == KeyStore.CANNOT_ATTEST_IDS) {
-                    return KeyChain.KEY_ATTESTATION_CANNOT_ATTEST_IDS;
-                } else {
-                    // General failure, cannot discern which.
-                    return KeyChain.KEY_ATTESTATION_FAILURE;
+            if (AndroidKeyStoreProvider.isKeystore2Enabled()) {
+                // TODO what is the actual intention of this check?
+                return KeyChain.KEY_ATTESTATION_CANNOT_ATTEST_IDS;
+            } else {
+                android.security.KeyStore keyStore = android.security.KeyStore.getInstance();
+                final String keystoreAlias = Credentials.USER_PRIVATE_KEY + alias;
+                final int errorCode = keyStore.attestKey(keystoreAlias, attestArgs,
+                        attestationChain);
+                if (errorCode != android.security.KeyStore.NO_ERROR) {
+                    Log.e(TAG, String.format("Failure attesting for key %s: %d", alias, errorCode));
+                    if (errorCode == android.security.KeyStore.CANNOT_ATTEST_IDS) {
+                        return KeyChain.KEY_ATTESTATION_CANNOT_ATTEST_IDS;
+                    } else {
+                        // General failure, cannot discern which.
+                        return KeyChain.KEY_ATTESTATION_FAILURE;
+                    }
                 }
             }
-
             return KeyChain.KEY_ATTESTATION_SUCCESS;
         }
 
         @Override public boolean setKeyPairCertificate(String alias, byte[] userCertificate,
                 byte[] userCertificateChain) {
             checkSystemCaller();
-            if (!mKeyStore.put(Credentials.USER_CERTIFICATE + alias, userCertificate,
-                        KeyStore.UID_SELF, KeyStore.FLAG_NONE)) {
-                Log.e(TAG, "Failed to import user certificate " + userCertificate);
-                return false;
-            }
 
-            if (userCertificateChain != null && userCertificateChain.length > 0) {
-                if (!mKeyStore.put(Credentials.CA_CERTIFICATE + alias, userCertificateChain,
-                            KeyStore.UID_SELF, KeyStore.FLAG_NONE)) {
-                    Log.e(TAG, "Failed to import certificate chain" + userCertificateChain);
-                    if (!mKeyStore.delete(Credentials.USER_CERTIFICATE + alias)) {
-                        Log.e(TAG, "Failed to clean up key chain after certificate chain"
-                                + " importing failed");
-                    }
+            // Note: The reason we have to use non public API here is that public API does not
+            // allow updating public components of a key pair.
+            if (AndroidKeyStoreProvider.isKeystore2Enabled()) {
+                KeyStore2 keyStore2 = KeyStore2.getInstance();
+                KeyDescriptor key = makeKeyDescriptor(alias);
+
+                try {
+                    keyStore2.updateSubcomponents(key, userCertificate, userCertificateChain);
+                } catch (android.security.KeyStoreException e) {
+                    Log.e(TAG, "Failed to set user certificate(s).", e);
+                    // Keystore 2 does not allow deleting individual Key components.
+                    // Deleting the alias here would not only delete the public components but also
+                    // the private key component.
+                    // TODO Is that intended?
                     return false;
                 }
             } else {
-                if (!mKeyStore.delete(Credentials.CA_CERTIFICATE + alias)) {
-                    Log.e(TAG, "Failed to remove CA certificate chain for alias " + alias);
+                android.security.KeyStore keyStore = android.security.KeyStore.getInstance();
+                if (!keyStore.put(Credentials.USER_CERTIFICATE + alias, userCertificate,
+                        android.security.KeyStore.UID_SELF, android.security.KeyStore.FLAG_NONE)) {
+                    Log.e(TAG, "Failed to import user certificate " + userCertificate);
+                    return false;
+                }
+
+                if (userCertificateChain != null && userCertificateChain.length > 0) {
+                    if (!keyStore.put(Credentials.CA_CERTIFICATE + alias, userCertificateChain,
+                            android.security.KeyStore.UID_SELF,
+                            android.security.KeyStore.FLAG_NONE)) {
+                        Log.e(TAG, "Failed to import certificate chain" + userCertificateChain);
+                        if (!keyStore.delete(Credentials.USER_CERTIFICATE + alias)) {
+                            Log.e(TAG, "Failed to clean up key chain after certificate chain"
+                                    + " importing failed");
+                        }
+                        return false;
+                    }
+                } else {
+                    if (!keyStore.delete(Credentials.CA_CERTIFICATE + alias)) {
+                        Log.e(TAG, "Failed to remove CA certificate chain for alias " + alias);
+                    }
                 }
             }
-
             if (Log.isLoggable(TAG, Log.DEBUG)) {
                 Log.d(TAG, String.format("Set certificate for key alias %s : user %s CA chain: %s",
                         alias, emptyOrBase64Encoded(userCertificate),
@@ -359,8 +446,9 @@ public class KeyChainService extends IntentService {
             final String alias;
             String subject = null;
             final boolean isSecurityLoggingEnabled = mInjector.isSecurityLoggingEnabled();
+            X509Certificate cert = null;
             try {
-                final X509Certificate cert = parseCertificate(caCertificate);
+                cert = parseCertificate(caCertificate);
 
                 final boolean isDebugLoggable = Log.isLoggable(TAG, Log.DEBUG);
                 subject = cert.getSubjectX500Principal().getName(X500Principal.CANONICAL);
@@ -393,13 +481,13 @@ public class KeyChainService extends IntentService {
             // anchor separately and independently of CA certificates, at which point this code
             // should be removed.
             if (CERT_INSTALLER_PACKAGE.equals(callingPackage())) {
-                final boolean result = mKeyStore.put(
-                        String.format("%s%s %s", Credentials.CA_CERTIFICATE, subject, alias),
-                        caCertificate, Process.SYSTEM_UID,
-                        KeyStore.FLAG_NONE);
-                Log.d(TAG, String.format(
-                        "Attempted installing %s (subject: %s) to KeyStore. Result: %b", alias,
-                        subject, result));
+                try {
+                    getKeyStore().setCertificateEntry(String.format("%s %s", subject, alias), cert);
+                } catch(KeyStoreException e) {
+                    Log.d(TAG, String.format(
+                            "Attempted installing %s (subject: %s) to KeyStore. Failed", alias,
+                            subject), e);
+                }
             }
 
             broadcastLegacyStorageChange();
@@ -456,34 +544,65 @@ public class KeyChainService extends IntentService {
                                 emptyOrBase64Encoded(userCertificateChain)));
             }
 
-            if (!removeKeyPair(alias)) {
-                return false;
-            }
-            if (privateKey != null && !mKeyStore.importKey(
-                    Credentials.USER_PRIVATE_KEY + alias, privateKey, uid, KeyStore.FLAG_NONE)) {
-                Log.e(TAG, "Failed to import private key " + alias);
-                return false;
-            }
-            if (userCertificate != null &&
-                    !mKeyStore.put(Credentials.USER_CERTIFICATE + alias, userCertificate,
-                        uid, KeyStore.FLAG_NONE)) {
-                Log.e(TAG, "Failed to import user certificate " + userCertificate);
-                if (!mKeyStore.delete(Credentials.USER_PRIVATE_KEY + alias)) {
-                    Log.e(TAG, "Failed to delete private key after certificate importing failed");
+            ArrayList<Certificate> certs = new ArrayList<>();
+            try {
+                if (userCertificate != null) {
+                    certs.add(parseCertificate(userCertificate));
                 }
+                if (userCertificateChain != null) {
+                    certs.addAll(parseCertificates(userCertificateChain));
+                }
+            } catch (CertificateException e) {
+                Log.e(TAG, "Failed to parse user certificate.", e);
                 return false;
             }
-            if (userCertificateChain != null && userCertificateChain.length > 0) {
-                if (!mKeyStore.put(Credentials.CA_CERTIFICATE + alias, userCertificateChain, uid,
-                        KeyStore.FLAG_NONE)) {
-                    Log.e(TAG, "Failed to import certificate chain" + userCertificateChain);
-                    if (!removeKeyPair(alias)) {
-                        Log.e(TAG, "Failed to clean up key chain after certificate chain"
-                                + " importing failed");
+
+            if (certs.isEmpty()) {
+                Log.e(TAG, "Cannot install private key without public certificate.");
+                return false;
+            }
+
+            Certificate[] certificates = certs.toArray(new Certificate[0]);
+
+            KeyStore keystore = null;
+            try {
+                if (AndroidKeyStoreProvider.isKeystore2Enabled()) {
+                    keystore = KeyStore.getInstance("AndroidKeyStore");
+                    if (uid == Process.WIFI_UID) {
+                        keystore.load(
+                                new AndroidKeyStoreLoadStoreParameter(
+                                        KeyProperties.NAMESPACE_WIFI));
+                    } else {
+                        keystore.load(null);
                     }
-                    return false;
+                } else {
+                    if (uid == Process.WIFI_UID) {
+                        keystore = AndroidKeyStoreProvider.getKeyStoreForUid(uid);
+                    } else {
+                        keystore = KeyStore.getInstance("AndroidKeyStore");
+                    }
                 }
+            } catch(IOException | CertificateException | KeyStoreException
+                    | NoSuchProviderException | NoSuchAlgorithmException e) {
+                Log.e(TAG, "Failed to open AndroidKeyStore.", e);
+                return false;
             }
+
+            try {
+                if (privateKey != null) {
+                    keystore.setKeyEntry(alias, privateKey, certificates);
+                } else {
+                    if (certificates.length > 1) {
+                        Log.e(TAG,
+                                "Cannot install key certificate chain without private key.");
+                        return false;
+                    }
+                    keystore.setCertificateEntry(alias, certificates[0]);
+                }
+            } catch (KeyStoreException e) {
+                Log.e(TAG, "Failed to install key pair.", e);
+            }
+
             broadcastKeychainChange();
             broadcastLegacyStorageChange();
             return true;
@@ -491,7 +610,11 @@ public class KeyChainService extends IntentService {
 
         @Override public boolean removeKeyPair(String alias) {
             checkCertInstallerOrSystemCaller();
-            if (!Credentials.deleteAllTypesForAlias(mKeyStore, alias)) {
+            try {
+                getKeyStore().deleteEntry(alias);
+            } catch (KeyStoreException e) {
+                Log.e(TAG, String.format(
+                        "Failed not remove keystore entry with alias %s", alias));
                 return false;
             }
             Log.w(TAG, String.format(
@@ -505,6 +628,12 @@ public class KeyChainService extends IntentService {
         private X509Certificate parseCertificate(byte[] bytes) throws CertificateException {
             CertificateFactory cf = CertificateFactory.getInstance("X.509");
             return (X509Certificate) cf.generateCertificate(new ByteArrayInputStream(bytes));
+        }
+        private Collection<X509Certificate> parseCertificates(byte[] bytes)
+                throws CertificateException {
+            CertificateFactory cf = CertificateFactory.getInstance("X.509");
+            return (Collection<X509Certificate>)
+                    cf.generateCertificates(new ByteArrayInputStream(bytes));
         }
 
         @Override public boolean reset() {
