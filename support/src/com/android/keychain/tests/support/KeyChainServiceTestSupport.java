@@ -102,16 +102,6 @@ public class KeyChainServiceTestSupport extends Service {
             });
         }
 
-        @Override public int attestKey(
-                String alias, byte[] attestationChallenge,
-                int[] idAttestationFlags) throws RemoteException {
-            KeymasterCertificateChain attestationChain = new KeymasterCertificateChain();
-            return performBlockingKeyChainCall(keyChainService -> {
-                return keyChainService.attestKey(alias, attestationChallenge, idAttestationFlags,
-                        attestationChain);
-            });
-        }
-
         @Override public boolean setKeyPairCertificate(String alias, byte[] userCertificate,
                 byte[] userCertificateChain) throws RemoteException {
             return performBlockingKeyChainCall(keyChainService -> {
