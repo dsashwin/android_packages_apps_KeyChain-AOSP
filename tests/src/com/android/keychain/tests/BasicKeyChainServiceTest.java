@@ -251,26 +251,6 @@ public class BasicKeyChainServiceTest {
     }
 
     @Test
-    public void testAttestKeyFailsOnMissingChallenge() throws RemoteException {
-        generateRsaKey(ALIAS_GENERATED);
-        assertThat(mTestSupportService.attestKey(ALIAS_GENERATED, null, new int[]{}
-                )).isEqualTo(KeyChain.KEY_ATTESTATION_MISSING_CHALLENGE);
-    }
-
-    @Test
-    public void testAttestKeyFailsOnNonExistentKey() throws RemoteException {
-        assertThat(mTestSupportService.attestKey(ALIAS_NON_EXISTING, DUMMY_CHALLENGE, new int[]{}
-                )).isEqualTo(KeyChain.KEY_ATTESTATION_FAILURE);
-    }
-
-    @Test
-    public void testAttestKeySucceedsOnGeneratedKey() throws RemoteException {
-        generateRsaKey(ALIAS_GENERATED);
-        assertThat(mTestSupportService.attestKey(ALIAS_GENERATED, DUMMY_CHALLENGE,
-                null)).isEqualTo(KeyChain.KEY_ATTESTATION_SUCCESS);
-    }
-
-    @Test
     public void testSetKeyPairCertificate() throws RemoteException {
         generateRsaKey(ALIAS_GENERATED);
         final byte[] userCert = new byte[] {'a', 'b', 'c'};
