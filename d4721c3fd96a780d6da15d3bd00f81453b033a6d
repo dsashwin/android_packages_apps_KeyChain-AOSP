@@ -86,6 +86,29 @@
       },
       "revId": "d4721c3fd96a780d6da15d3bd00f81453b033a6d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20f89a2e_847d28d6",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-01-31T17:55:33Z",
+      "side": 1,
+      "message": "This seems to be returning false if the key doesn\u0027t exist because it gets ResponseCode KEY_NOT_FOUND \u003d 7.",
+      "range": {
+        "startLine": 469,
+        "startChar": 17,
+        "endLine": 469,
+        "endChar": 30
+      },
+      "revId": "d4721c3fd96a780d6da15d3bd00f81453b033a6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
