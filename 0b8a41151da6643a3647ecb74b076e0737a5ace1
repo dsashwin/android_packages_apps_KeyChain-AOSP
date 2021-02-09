@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51bd9815_63e33e5e",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2021-02-09T17:23:08Z",
+      "side": 1,
+      "message": "I am using this and the next function to assemble the certifcate chain after calling generateKeyPair so this allows DPM to use these function to retrieve the result. Is that okay?\n\nSince DPM runs as AID_SYSTEM it could just call Keystore directly to generate the key and call into keychain service only to make grant.",
+      "range": {
+        "startLine": 250,
+        "startChar": 36,
+        "endLine": 250,
+        "endChar": 60
+      },
+      "revId": "0b8a41151da6643a3647ecb74b076e0737a5ace1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb8db6f8_11c8eaa0",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2021-02-09T17:23:08Z",
+      "side": 1,
+      "message": "getCertificateChain includes the leaf, which I think is not the semantic of this function, so I strip off the first entry. Please confirm. Note that if this is a certificate entry the first arm of the if statement is taken.",
+      "range": {
+        "startLine": 272,
+        "startChar": 20,
+        "endLine": 274,
+        "endChar": 21
+      },
+      "revId": "0b8a41151da6643a3647ecb74b076e0737a5ace1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79e6c7a6_171783eb",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2021-02-09T17:23:08Z",
+      "side": 1,
+      "message": "Good news everyone! We can use public API to update the certificates of an existing key.",
+      "range": {
+        "startLine": 382,
+        "startChar": 16,
+        "endLine": 382,
+        "endChar": 74
+      },
+      "revId": "0b8a41151da6643a3647ecb74b076e0737a5ace1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
