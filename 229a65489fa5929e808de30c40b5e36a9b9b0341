@@ -1,0 +1,10 @@
+Open-Source-Licensing+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Code-Review+2: Pavel Grafov <pgrafov@google.com>
+Lint+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Autosubmit+1: Rubin Xu <rubinxu@google.com>
+Presubmit-Verified+2: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Wed, 17 Feb 2021 23:54:46 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/packages/apps/KeyChain/+/1570647
+Project: platform/packages/apps/KeyChain
+Branch: refs/heads/master
