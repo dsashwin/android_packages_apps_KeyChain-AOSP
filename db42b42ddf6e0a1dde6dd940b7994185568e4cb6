@@ -1,0 +1,699 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2da225e0_2a1e6498",
+        "filename": "src/com/android/keychain/KeyChainActivity.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "this is duplicate, please run optimize imports.",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 33
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3624f78_d862fb49",
+        "filename": "src/com/android/keychain/KeyChainActivity.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "Why this can\u0027t be assigned in constructor?",
+      "range": {
+        "startLine": 92,
+        "startChar": 21,
+        "endLine": 92,
+        "endChar": 32
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab87913e_cb9a1671",
+        "filename": "src/com/android/keychain/KeyChainActivity.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "nit here and below - no need to use fully qualified",
+      "range": {
+        "startLine": 389,
+        "startChar": 21,
+        "endLine": 389,
+        "endChar": 45
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8e14ac9_b0964f0b",
+        "filename": "src/com/android/keychain/KeyChainActivity.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 403,
+        "startChar": 25,
+        "endLine": 403,
+        "endChar": 37
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a36884c7_82e210aa",
+        "filename": "src/com/android/keychain/KeyChainActivity.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 405,
+        "startChar": 36,
+        "endLine": 405,
+        "endChar": 43
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bea44b86_d3601bda",
+        "filename": "src/com/android/keychain/KeyChainActivity.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 407,
+        "startChar": 27,
+        "endLine": 407,
+        "endChar": 32
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "767fd558_fdd1ed02",
+        "filename": "src/com/android/keychain/KeyChainActivity.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "nit: can still fit on 1 line.",
+      "range": {
+        "startLine": 545,
+        "startChar": 0,
+        "endLine": 545,
+        "endChar": 16
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f59ae21f_f5403f72",
+        "filename": "src/com/android/keychain/KeyChainActivity.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "can be final and not assigned to null.",
+      "range": {
+        "startLine": 714,
+        "startChar": 8,
+        "endLine": 714,
+        "endChar": 19
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ba8447a_4267896b",
+        "filename": "src/com/android/keychain/KeyChainActivity.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "maybe log an error here as well",
+      "range": {
+        "startLine": 729,
+        "startChar": 8,
+        "endLine": 729,
+        "endChar": 20
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e6bdfc3_21d402af",
+        "filename": "src/com/android/keychain/KeyChainActivity.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "nit: can be final and not assigned to null",
+      "range": {
+        "startLine": 734,
+        "startChar": 8,
+        "endLine": 734,
+        "endChar": 19
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea0354ed_59ca6dc5",
+        "filename": "src/com/android/keychain/KeyChainActivity.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 742,
+        "startChar": 8,
+        "endLine": 742,
+        "endChar": 12
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2450949_a139967c",
+        "filename": "src/com/android/keychain/KeyChainActivity.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "for (Certificate cert : certs) would be more readable",
+      "range": {
+        "startLine": 743,
+        "startChar": 13,
+        "endLine": 743,
+        "endChar": 45
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f032bfe_4bf9f166",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "I think AndroidKeyStoreProvider.getKeyStoreForUid(Process.WIFI_UID) shoudl handle this?",
+      "range": {
+        "startLine": 142,
+        "startChar": 13,
+        "endLine": 147,
+        "endChar": 13
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d9df99_091cd43e",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 184,
+        "startChar": 25,
+        "endLine": 184,
+        "endChar": 40
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddc9406d_bfaa3a87",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 186,
+        "startChar": 36,
+        "endLine": 186,
+        "endChar": 43
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef5bf763_be9a2bff",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 188,
+        "startChar": 27,
+        "endLine": 188,
+        "endChar": 32
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31bc6896_db0c4dcf",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 205,
+        "startChar": 8,
+        "endLine": 205,
+        "endChar": 21
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8eab18f_e729388d",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "Not very important, just a thought: can we maybe use the same naming/method as in makeKeystoreEngineGrantString?",
+      "range": {
+        "startLine": 231,
+        "startChar": 50,
+        "endLine": 231,
+        "endChar": 68
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "588f8a1e_9d05ed61",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "can be declared inside try and made final I guess?",
+      "range": {
+        "startLine": 347,
+        "startChar": 12,
+        "endLine": 347,
+        "endChar": 15
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3842a15b_f7ffe0f8",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 359,
+        "startChar": 35,
+        "endLine": 359,
+        "endChar": 40
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cd1b4d3_38d75e4a",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 372,
+        "startChar": 26,
+        "endLine": 372,
+        "endChar": 36
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaea2e63_4a42bdf0",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "is it accidental",
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42bb1bd9_449406b5",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "can be final",
+      "range": {
+        "startLine": 420,
+        "startChar": 28,
+        "endLine": 420,
+        "endChar": 32
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35702ac1_dee4dfdb",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "while at it, it looks like it should be an error, rather than debug.",
+      "range": {
+        "startLine": 458,
+        "startChar": 24,
+        "endLine": 458,
+        "endChar": 25
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bba58ee_0aad2f4c",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "accidental",
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c3084bc_cb34a3cf",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 519,
+        "startChar": 35,
+        "endLine": 519,
+        "endChar": 40
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f32fd076_337f8e75",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 537,
+        "startChar": 26,
+        "endLine": 537,
+        "endChar": 38
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "069e7bb0_4690639b",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "nit: can fit on one line",
+      "range": {
+        "startLine": 544,
+        "startChar": 24,
+        "endLine": 544,
+        "endChar": 27
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b67f0d0d_90339331",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "not needed.",
+      "range": {
+        "startLine": 596,
+        "startChar": 23,
+        "endLine": 596,
+        "endChar": 37
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f8d8f00_b5f1f9d3",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 609,
+        "startChar": 31,
+        "endLine": 609,
+        "endChar": 33
+      },
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76e4b3d8_f6644bd4",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-18T18:11:35Z",
+      "side": 1,
+      "message": "log the exception?",
+      "revId": "db42b42ddf6e0a1dde6dd940b7994185568e4cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
