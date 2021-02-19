@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f925bae7_1cc9968e",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2021-02-19T05:36:14Z",
+      "side": 1,
+      "message": "I don\u0027t know but this is the semantic of Credentials.CA_CERTIFICATE. If this alias is a Certificate entry, then there is only one certificate in CA_CERTIFICATE and it will be returned by getCertificate(). This means that the semantic of KeyChainService#getCertificate has now changed. It would return null if the alias was a pure certificate entry. Now it returns that certificate.",
+      "parentUuid": "3bfd66db_ff55ee4e",
+      "range": {
+        "startLine": 272,
+        "startChar": 20,
+        "endLine": 274,
+        "endChar": 21
+      },
+      "revId": "0b8a41151da6643a3647ecb74b076e0737a5ace1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79e6c7a6_171783eb",
         "filename": "src/com/android/keychain/KeyChainService.java",
         "patchSetId": 6
