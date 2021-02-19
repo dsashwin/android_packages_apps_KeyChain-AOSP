@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f22cad6_588f8525",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-19T15:42:41Z",
+      "side": 1,
+      "message": "LGTM\nRubin, can you PTAL. Thanks!",
+      "revId": "18e1f58da9693eb518d73797e4fe9c2676f835df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e0d336b_de28b93d",
+        "filename": "src/com/android/keychain/KeyChainActivity.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-19T15:42:41Z",
+      "side": 1,
+      "message": "can be final",
+      "range": {
+        "startLine": 89,
+        "startChar": 21,
+        "endLine": 89,
+        "endChar": 30
+      },
+      "revId": "18e1f58da9693eb518d73797e4fe9c2676f835df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bbdda90_76620233",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-19T15:42:41Z",
+      "side": 1,
+      "message": "I guess you can also assign it at construction time? It will be called from onCreate anyway.",
+      "range": {
+        "startLine": 122,
+        "startChar": 21,
+        "endLine": 122,
+        "endChar": 32
+      },
+      "revId": "18e1f58da9693eb518d73797e4fe9c2676f835df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
