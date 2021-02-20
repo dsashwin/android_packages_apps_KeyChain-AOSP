@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bb88c1b_896fa6d9",
+        "filename": "src/com/android/keychain/KeyChainActivity.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2021-02-20T06:21:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e0d336b_de28b93d",
+      "range": {
+        "startLine": 89,
+        "startChar": 21,
+        "endLine": 89,
+        "endChar": 30
+      },
+      "revId": "18e1f58da9693eb518d73797e4fe9c2676f835df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bbdda90_76620233",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-02-19T15:42:41Z",
       "side": 1,
       "message": "I guess you can also assign it at construction time? It will be called from onCreate anyway.",
+      "range": {
+        "startLine": 122,
+        "startChar": 21,
+        "endLine": 122,
+        "endChar": 32
+      },
+      "revId": "18e1f58da9693eb518d73797e4fe9c2676f835df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78f6108d_e2640ae0",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2021-02-20T06:21:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bbdda90_76620233",
       "range": {
         "startLine": 122,
         "startChar": 21,
