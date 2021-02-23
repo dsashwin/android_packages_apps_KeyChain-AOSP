@@ -80,6 +80,30 @@
       },
       "revId": "aa4bc6f2f1fea7666e9ca1d01c748231b0ed1a59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "369d7a2d_3804b443",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 11
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-23T17:40:35Z",
+      "side": 1,
+      "message": "But that condition requires userCertificate \u003d\u003d null \u0026\u0026 userCertificateChain \u003d\u003d null as well, so I if any of the certificate arguments is not null but privateKey is null, it will actually ed up here, no? I feel like it should be inside the if below.",
+      "parentUuid": "9bb2ec65_8bc0592f",
+      "range": {
+        "startLine": 546,
+        "startChar": 81,
+        "endLine": 546,
+        "endChar": 91
+      },
+      "revId": "aa4bc6f2f1fea7666e9ca1d01c748231b0ed1a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
