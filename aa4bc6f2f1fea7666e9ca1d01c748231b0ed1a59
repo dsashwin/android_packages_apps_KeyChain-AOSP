@@ -56,6 +56,30 @@
       },
       "revId": "aa4bc6f2f1fea7666e9ca1d01c748231b0ed1a59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bb2ec65_8bc0592f",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 11
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2021-02-23T16:58:54Z",
+      "side": 1,
+      "message": "privateKey \u003d\u003d null is already checked in line 502",
+      "parentUuid": "3cfd6b62_4194ef7b",
+      "range": {
+        "startLine": 546,
+        "startChar": 81,
+        "endLine": 546,
+        "endChar": 91
+      },
+      "revId": "aa4bc6f2f1fea7666e9ca1d01c748231b0ed1a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
