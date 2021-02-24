@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51735ed5_f362ec25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2021-02-24T19:18:32Z",
+      "side": 1,
+      "message": "I can confirm that the change is identical to the merged internal master one.",
+      "revId": "069a823af57cf7d02fa5f2eaee03b4feb9816e6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
