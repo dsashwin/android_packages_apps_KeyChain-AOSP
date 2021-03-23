@@ -46,6 +46,30 @@
       },
       "revId": "c904a617d0ed620904db003cedd14ca5f1c132f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "388aa6f0_64c0133c",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2021-03-23T03:27:02Z",
+      "side": 1,
+      "message": "Ah the problem is that this references java.security.KeyStore now, while it used to reference android.security.KeyStore (which is also not public API but at least android.security.KeyStore.UID_SELF exists).",
+      "parentUuid": "19846b2e_9f294999",
+      "range": {
+        "startLine": 475,
+        "startChar": 67,
+        "endLine": 475,
+        "endChar": 84
+      },
+      "revId": "c904a617d0ed620904db003cedd14ca5f1c132f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
