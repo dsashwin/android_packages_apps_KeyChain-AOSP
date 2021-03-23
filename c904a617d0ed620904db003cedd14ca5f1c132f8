@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55e062e9_48c2bf79",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1003723
+      },
+      "writtenOn": "2021-03-23T03:12:54Z",
+      "side": 1,
+      "message": "Is this public yet? Doesn\u0027t seem to be at:\n\nhttps://cs.android.com/android/platform/superproject/+/master:frameworks/base/keystore/java/android/security/KeyStore.java\nhttps://developer.android.com/reference/java/security/KeyStore",
+      "range": {
+        "startLine": 475,
+        "startChar": 67,
+        "endLine": 475,
+        "endChar": 84
+      },
+      "revId": "c904a617d0ed620904db003cedd14ca5f1c132f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
