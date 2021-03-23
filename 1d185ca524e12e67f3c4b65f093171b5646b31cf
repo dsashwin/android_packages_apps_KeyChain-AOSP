@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b946c6c3_7bd7c4e9",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2021-03-23T03:07:41Z",
+      "side": 1,
+      "message": "This is wrong. I\u0027ll fix it in a followup, because the mistake has already landed in goog, and if I fix it here the fix will not trickle all the way to goog/master.",
+      "range": {
+        "startLine": 475,
+        "startChar": 70,
+        "endLine": 475,
+        "endChar": 75
+      },
+      "revId": "1d185ca524e12e67f3c4b65f093171b5646b31cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
