@@ -36,9 +36,9 @@ android_test {
     libs: [
         "android.test.base",
     ],
-    test_suites: ["device-tests"],
-    data: [
-        ":KeyChainTestsSupport",
+    test_suites: ["general-tests"],
+    required: [
+        "KeyChainTestsSupport",
     ],
 
     instrumentation_for: "KeyChain",
