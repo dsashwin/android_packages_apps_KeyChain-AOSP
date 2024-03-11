@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d3daaa5_ec2fbced",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131829
+      },
+      "writtenOn": "2024-03-11T12:34:04Z",
+      "side": 1,
+      "message": "Not sure whether it should be HW security or enterprise team.",
+      "revId": "d856504556f09ecb7624c4f47975db479dbff0b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
