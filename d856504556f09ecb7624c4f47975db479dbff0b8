@@ -16,6 +16,24 @@
       "message": "Not sure whether it should be HW security or enterprise team.",
       "revId": "d856504556f09ecb7624c4f47975db479dbff0b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ed3193_c864d5cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078064
+      },
+      "writtenOn": "2024-03-11T12:53:20Z",
+      "side": 1,
+      "message": "KeyChain has traditionally been owned by the Enterprise team - I\u0027m happy for the situation to stay as-is, so the default team should not be the android hardware security.",
+      "parentUuid": "4d3daaa5_ec2fbced",
+      "revId": "d856504556f09ecb7624c4f47975db479dbff0b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
