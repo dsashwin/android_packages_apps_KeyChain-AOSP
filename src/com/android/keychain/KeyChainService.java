@@ -458,7 +458,11 @@ public class KeyChainService extends IntentService {
                 }
 
                 synchronized (mTrustedCertificateStore) {
-                    mTrustedCertificateStore.installCertificate(cert);
+                    if (isCertInstaller(caller)) {
+                        mTrustedCertificateStore.installCertificate(false, cert);
+                    } else {
+                        mTrustedCertificateStore.installCertificate(true, cert);
+                    }
                     alias = mTrustedCertificateStore.getCertificateAlias(cert);
                 }
             } catch (IOException | CertificateException e) {
@@ -768,6 +772,14 @@ public class KeyChainService extends IntentService {
                 Log.w(TAG, "Error while checking if key exists.", e);
             }
             throw new IllegalArgumentException("Alias not found: " + alias);
+        }
+
+        @Override
+        public StringParceledListSlice getManagedCaAliases() {
+            synchronized (mTrustedCertificateStore) {
+                return new StringParceledListSlice(new ArrayList<String>(
+                        mTrustedCertificateStore.allManagedAliases()));
+            }
         }
 
         @Override
