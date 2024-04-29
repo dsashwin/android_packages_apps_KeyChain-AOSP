@@ -22,6 +22,30 @@
       },
       "revId": "a358b291201aa7a922b74d385e0a260fd4684e36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdc7189d_015546fb",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-29T19:49:02Z",
+      "side": 1,
+      "message": "It does indeed get stored in Keystore, and the same terminology is used in other places in this file.  So this is probably intentional.",
+      "parentUuid": "87c713ec_4a8c5d77",
+      "range": {
+        "startLine": 509,
+        "startChar": 59,
+        "endLine": 509,
+        "endChar": 83
+      },
+      "revId": "a358b291201aa7a922b74d385e0a260fd4684e36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
