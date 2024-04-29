@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87c713ec_4a8c5d77",
+        "filename": "src/com/android/keychain/KeyChainService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2024-04-29T18:29:18Z",
+      "side": 1,
+      "message": "nit: can we change this to \"KeyChain\" while you are at it?",
+      "range": {
+        "startLine": 509,
+        "startChar": 59,
+        "endLine": 509,
+        "endChar": 83
+      },
+      "revId": "a358b291201aa7a922b74d385e0a260fd4684e36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
